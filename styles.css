@@ -69,7 +69,7 @@ img{display:block;width:100%}
 
 .profile-panel{
   position:relative;
-  flex:1 1 50%;
+  flex:1 1 33.333%;
   min-width:0;
   height:100%;
   overflow:hidden;
@@ -198,15 +198,15 @@ body.loaded .panel-middle{transition-delay:.08s}
   }
 }
 
-/* CLICK: expansión para 2 perfiles */
+/* CLICK: expansión para 3 perfiles */
 .split-hero.has-active .profile-panel{
-  flex-basis:35%;
-  flex-grow:.35;
+  flex-basis:22%;
+  flex-grow:.22;
 }
 
 .split-hero.has-active .profile-panel.is-active{
-  flex-basis:65%;
-  flex-grow:.65;
+  flex-basis:56%;
+  flex-grow:.56;
 }
 
 /* La foto no activa solo baja un poco, sin apagarse demasiado */

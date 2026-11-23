@@ -10,6 +10,11 @@
     zoeLink.setAttribute("href", "/Zoe/");
   }
 
+  const camilaLink = document.querySelector('[data-profile-link="camila"]');
+  if (camilaLink && window.location.protocol !== "file:") {
+    camilaLink.setAttribute("href", "/Camila/");
+  }
+
 
   requestAnimationFrame(() => {
     document.body.classList.add("loaded");
