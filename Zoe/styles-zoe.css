@@ -297,6 +297,32 @@ body.loaded .gallery-panel:nth-child(4){transition-delay:.24s}
   line-height:1;
   font-weight:700;
 }
+
+.experience-promo{
+  margin-top:12px;
+  width:min(100%,420px);
+  padding:12px 14px;
+  border-left:3px solid var(--gold);
+  background:rgba(242,166,43,.14);
+  box-shadow:0 10px 24px rgba(0,0,0,.15);
+}
+.promo-label{
+  display:inline-block;
+  margin-bottom:6px;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.18em;
+}
+.experience-promo p{
+  margin:0;
+  font-size:14px;
+  line-height:1.45;
+  color:#fff4df;
+}
+.experience-promo strong{
+  color:#fff;
+}
 .experience-lead{
   margin-top:13px;
   font-size:11px;
@@ -528,6 +554,13 @@ body.loaded .gallery-panel:nth-child(4){transition-delay:.24s}
   }
   .price-chip strong{
     font-size:25px;
+  }
+  .experience-promo{
+    margin-top:10px;
+    padding:10px 12px;
+  }
+  .experience-promo p{
+    font-size:12px;
   }
   .experience-lead{margin-top:9px;font-size:10px}
   .experience-detail{

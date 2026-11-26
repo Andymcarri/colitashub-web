@@ -31,33 +31,17 @@
       kicker: "Interacción corporal",
       title: "Tantra",
       image: serviceImages.tantra,
-      prices: [["50 min","S/. 220"]],
+      prices: [["50 min","S/. 240"]],
       lead: "Experiencia corporal con interacción completa con la masajista.",
       detail: "Desarrollada de forma cercana, progresiva y guiada. Incluye tocamientos suaves y cuidadosamente conducidos durante la sesión, buscando una experiencia más envolvente y participativa. Pensada para quienes desean una atención más cercana, con mayor interacción y un ritmo pausado durante todo el recorrido."
-    },
-    {
-      kicker: "Experiencia sensitiva",
-      title: "Sensi",
-      image: serviceImages.sensi,
-      prices: [["50 min","S/. 180"]],
-      lead: "Masaje sensitivo de ritmo suave y envolvente, realizado con lencería.",
-      detail: "La experiencia es guiada por la profesional y no es interactiva. Ideal para quienes buscan desconectarse profundamente y disfrutar una experiencia suave, envolvente y guiada por la profesional."
-    },
-    {
-      kicker: "Liberación corporal",
-      title: "Descontracturante",
-      image: serviceImages.descontracturante,
-      prices: [["50 min","S/. 130"]],
-      lead: "Masaje de presión media a firme, enfocado en aliviar tensión muscular.",
-      detail: "Trabaja zonas cargadas como espalda, hombros, cuello, zona lumbar y piernas. La sesión de 30 minutos se concentra en una zona específica o en los puntos de mayor tensión. La de 50 minutos permite trabajar con mayor profundidad y complementar varias áreas del cuerpo con un recorrido más completo."
     },
     {
       kicker: "Relajación corporal",
       title: "Relajante",
       image: serviceImages.relajante,
-      prices: [["50 min","S/. 100"]],
+      prices: [["50 min","S/. 200"]],
       lead: "Masaje corporal de ritmo suave y envolvente, con presión ligera a media.",
-      detail: "Pensado para liberar tensión, reducir el estrés y ayudar al cuerpo a desconectarse del ritmo del día. Se trabajan principalmente espalda, hombros, cuello, brazos y piernas. La sesión de 30 minutos se concentra en las zonas principales, mientras que la de 50 minutos permite un recorrido más completo, pausado y relajante."
+      detail: "Pensado para liberar tensión, reducir el estrés y ayudar al cuerpo a desconectarse del ritmo del día. Se trabajan principalmente espalda, hombros, cuello, brazos y piernas. La sesión permite un recorrido completo, pausado y relajante."
     }
   ];
 
@@ -90,6 +74,7 @@
   const experienceKicker = document.querySelector("#experienceKicker");
   const experienceTitle = document.querySelector("#experienceTitle");
   const experiencePrices = document.querySelector("#experiencePrices");
+  const experiencePromo = document.querySelector("#experiencePromo");
   const experienceLead = document.querySelector("#experienceLead");
   const experienceDetail = document.querySelector("#experienceDetail");
   const experienceNav = document.querySelector("#experienceNav");
@@ -232,6 +217,13 @@
     experiencePrices.innerHTML = service.prices.map(([time,price])=>
       `<span class="price-chip">${time} <strong>${price}</strong></span>`
     ).join("");
+
+    if(experiencePromo){
+      experiencePromo.innerHTML = `
+        <span class="promo-label">PROMO ESPECIAL</span>
+        <p>Por cada <strong>3 servicios</strong>, reclama <strong>1 a mitad de precio</strong>.</p>
+      `;
+    }
   }
 
   function setExperience(index){
