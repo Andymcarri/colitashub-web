@@ -49,6 +49,7 @@
 
   const portfolioMedia = [
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-01-v2.webp" },
+    { type: "video", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-navidad-01.mp4" },
     { type: "video", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-video-01.mp4" },
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-02-v2.webp" },
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-06-v2.webp" },
