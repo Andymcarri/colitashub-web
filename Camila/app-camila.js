@@ -52,13 +52,13 @@
     { type: "video", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-navidad-01.mp4" },
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-02-v3.webp" },
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-03-v3.webp" },
+    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-04-v3.webp" },
+    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-05-v3.webp" },
     { type: "video", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-video-01.mp4" },
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-02-v2.webp" },
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-06-v2.webp" },
-    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-07-v2.webp" },
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-05-v2.webp" },
-    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-03-v2.webp" },
-    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-04-v2.webp" }
+    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-03-v2.webp" }
   ];
 
   const track = document.querySelector("#panelTrack");

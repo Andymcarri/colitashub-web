@@ -48,12 +48,11 @@
   const portfolioMedia = [
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-01-V2.webp" },
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-02-V2.webp" },
+    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-03-V2.webp" },
+    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-04-V2.webp" },
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-01.webp" },
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-02.webp" },
-    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-03.webp" },
-    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-04.webp" },
-    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-05.webp" },
-    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-06.webp" }
+    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-03.webp" }
   ];
 
   const track = document.querySelector("#panelTrack");
