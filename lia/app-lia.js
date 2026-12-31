@@ -1,0 +1,313 @@
+(() => {
+  "use strict";
+
+
+  const photos = [
+    "https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-01.webp",
+    "https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-02.webp",
+    "https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-03.webp",
+    "https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-04.webp"
+  ];
+
+  const serviceImages = { premium: "https://media.nannaspa.com/servicios/masaje-prive-nanna-lima.webp", integral: "https://media.nannaspa.com/servicios/masaje-nexo-nanna-lima.webp", relajante: "https://media.nannaspa.com/servicios/masaje-relax-nanna-lima.webp" };
+
+  const services = [
+    { kicker: "Relajación corporal", title: "Relajación Premium", image: serviceImages.premium, prices: [["60 min","S/. 260"]], lead: "Masajes relajantes para ti.", detail: "Masaje de bienestar con presión ligera a media, enfocado en liberar tensión y favorecer el descanso." },
+    { kicker: "Relajación corporal", title: "Piedras aromáticas", image: serviceImages.integral, prices: [["50 min","S/. 240"]], lead: "Masajes relajantes con piedras aromáticas.", detail: "Una sesión de bienestar de ritmo pausado para descansar y aliviar la tensión muscular." },
+    { kicker: "Relajación corporal", title: "Relajante", image: serviceImages.relajante, prices: [["50 min","S/. 200"]], lead: "Masaje corporal de ritmo suave y envolvente, con presión ligera a media.", detail: "Pensado para liberar tensión, reducir el estrés y ayudar al cuerpo a desconectarse del ritmo del día. Se trabajan principalmente espalda, hombros, cuello, brazos y piernas. La sesión permite un recorrido completo, pausado y relajante." }
+  ];
+
+  const portfolioMedia = [
+    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-01.webp" },
+    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-02.webp" },
+    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-03.webp" },
+    { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-04.webp" },
+  ];
+
+  const track = document.querySelector("#panelTrack");
+  const prev = document.querySelector("#galleryPrev");
+  const next = document.querySelector("#galleryNext");
+  const videoModal = document.querySelector("#videoModal");
+  const videoModalPlayer = document.querySelector("#videoModalPlayer");
+  const videoModalClose = document.querySelector("#videoModalClose");
+  const imageModal = document.querySelector("#imageModal");
+  const imageModalPhoto = document.querySelector("#imageModalPhoto");
+  const imageModalClose = document.querySelector("#imageModalClose");
+  const imageModalPrev = document.querySelector("#imageModalPrev");
+  const imageModalNext = document.querySelector("#imageModalNext");
+  const imageModalCount = document.querySelector("#imageModalCount");
+
+
+  const experienceImage = document.querySelector("#experienceImage");
+  const experienceOverlay = document.querySelector("#experienceOverlay");
+  const experienceNumber = document.querySelector("#experienceNumber");
+  const experienceKicker = document.querySelector("#experienceKicker");
+  const experienceTitle = document.querySelector("#experienceTitle");
+  const experiencePrices = document.querySelector("#experiencePrices");
+  const experienceLead = document.querySelector("#experienceLead");
+  const experienceDetail = document.querySelector("#experienceDetail");
+  const experienceNav = document.querySelector("#experienceNav");
+  const experienceCount = document.querySelector("#experienceCount");
+
+  let activeService = 0;
+  let switchTimer = null;
+  let lastFocusedElement = null;
+
+  function renderPanels(){
+    const fragment = document.createDocumentFragment();
+
+    portfolioMedia.forEach((item,index)=>{
+      const article = document.createElement("article");
+      article.className = `gallery-panel ${item.type === "video" ? "is-video" : ""}`;
+      article.dataset.index = index;
+      article.dataset.type = item.type;
+      article.dataset.src = item.src;
+      article.setAttribute("aria-label", `${item.type === "video" ? "Video" : "Fotografía"} ${index + 1} de ${portfolioMedia.length} de Lia`);
+
+      let media;
+
+      if(item.type === "video"){
+        media = document.createElement("video");
+        media.src = item.src;
+        media.muted = true;
+        media.playsInline = true;
+        media.preload = "metadata";
+        media.setAttribute("aria-hidden","true");
+
+        article.tabIndex = 0;
+        article.setAttribute("role","button");
+        article.setAttribute("aria-label", `Abrir video ${index + 1} de Lia`);
+
+        const open = ()=>openVideo(item.src, article);
+        article.addEventListener("click",open);
+        article.addEventListener("keydown",event=>{
+          if(event.key === "Enter" || event.key === " "){
+            event.preventDefault();
+            open();
+          }
+        });
+      }else{
+        media = document.createElement("img");
+        media.src = item.src;
+        media.alt = `Lia en Lima · fotografía ${index + 1}`;
+        media.width = 900;
+        media.height = 1200;
+        media.decoding = "async";
+        media.loading = index === 0 ? "eager" : "lazy";
+        if(index === 0) media.fetchPriority = "high";
+        article.tabIndex = 0;
+        article.setAttribute("role","button");
+        article.setAttribute("aria-label", `Abrir fotografía ${index + 1} de Lia`);
+        const openImage = ()=>openImageModal(index, article);
+        article.addEventListener("click", openImage);
+        article.addEventListener("keydown", event=>{
+          if(event.key === "Enter" || event.key === " "){
+            event.preventDefault();
+            openImage();
+          }
+        });
+      }
+
+      const number = document.createElement("span");
+      number.className = "panel-number";
+      number.setAttribute("aria-hidden","true");
+      number.textContent = String(index + 1).padStart(2,"0");
+
+      article.append(media, number);
+      fragment.append(article);
+    });
+
+    track.replaceChildren(fragment);
+  }
+
+  function panelWidth(){
+    const panel = track.querySelector(".gallery-panel");
+    return panel ? panel.getBoundingClientRect().width : 0;
+  }
+
+  function move(direction){
+    const amount = panelWidth();
+    if(!amount) return;
+
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const tolerance = 4;
+
+    if(direction > 0){
+      if(track.scrollLeft >= maxScroll - tolerance){
+        track.scrollTo({left:0,behavior:"smooth"});
+      }else{
+        track.scrollBy({left:amount,behavior:"smooth"});
+      }
+      return;
+    }
+
+    if(track.scrollLeft <= tolerance){
+      track.scrollTo({left:maxScroll,behavior:"smooth"});
+    }else{
+      track.scrollBy({left:-amount,behavior:"smooth"});
+    }
+  }
+
+  function renderExperienceNav(){
+    const fragment = document.createDocumentFragment();
+
+    services.forEach((service,index)=>{
+      const button = document.createElement("button");
+      button.className = `experience-tab ${index === activeService ? "is-active" : ""}`;
+      button.type = "button";
+      button.dataset.service = index;
+      button.setAttribute("aria-label", `Mostrar experiencia ${service.title}`);
+      button.setAttribute("aria-pressed", index === activeService ? "true" : "false");
+
+      button.innerHTML = `
+        <span class="dot" aria-hidden="true"></span>
+        <span class="tab-num" aria-hidden="true">${String(index+1).padStart(2,"0")}</span>
+        <span class="tab-name">${service.title}</span>
+      `;
+
+      button.addEventListener("click",()=>setExperience(index));
+      fragment.append(button);
+    });
+
+    experienceNav.replaceChildren(fragment);
+  }
+
+  function applyExperienceContent(service,index){
+    experienceImage.src = service.image;
+    experienceImage.alt = `${service.title} con Lia`;
+    experienceNumber.textContent = String(index+1).padStart(2,"0");
+    experienceKicker.textContent = service.kicker;
+    experienceTitle.textContent = service.title;
+    experienceLead.textContent = service.lead;
+    experienceDetail.textContent = service.detail;
+    experienceCount.textContent = `${String(index+1).padStart(2,"0")} / ${String(services.length).padStart(2,"0")}`;
+
+    experiencePrices.setAttribute("aria-label", `Precios de ${service.title}`);
+    experiencePrices.innerHTML = service.prices.map(([time,price])=>
+      `<span class="price-chip">${time} <strong>${price}</strong></span>`
+    ).join("");
+  }
+
+  function setExperience(index){
+    if(index === activeService && experienceImage.src) return;
+
+    activeService = index;
+    const service = services[index];
+
+    clearTimeout(switchTimer);
+    experienceImage.classList.add("is-changing");
+    experienceOverlay.classList.add("is-changing");
+    renderExperienceNav();
+
+    switchTimer = setTimeout(()=>{
+      applyExperienceContent(service,index);
+
+      requestAnimationFrame(()=>{
+        requestAnimationFrame(()=>{
+          experienceImage.classList.remove("is-changing");
+          experienceOverlay.classList.remove("is-changing");
+        });
+      });
+    },260);
+  }
+
+  let activeImageIndex = 0;
+
+  function imageItems(){
+    return portfolioMedia.filter(item=>item.type === "image");
+  }
+
+  function openImageModal(indexInPortfolio, trigger){
+    const images = imageItems();
+    const src = portfolioMedia[indexInPortfolio].src;
+    activeImageIndex = images.findIndex(item=>item.src === src);
+    if(activeImageIndex < 0) activeImageIndex = 0;
+    lastFocusedElement = trigger || document.activeElement;
+    renderImageModal();
+    imageModal.classList.add("is-open");
+    imageModal.setAttribute("aria-hidden","false");
+    document.body.classList.add("image-modal-open");
+    imageModalClose.focus();
+  }
+
+  function renderImageModal(){
+    const images = imageItems();
+    const item = images[activeImageIndex];
+    imageModalPhoto.src = item.src;
+    imageModalPhoto.alt = `Fotografía ${activeImageIndex + 1} de ${images.length} de Lia`;
+    imageModalCount.textContent = `${String(activeImageIndex + 1).padStart(2,"0")} / ${String(images.length).padStart(2,"0")}`;
+  }
+
+  function moveImageModal(direction){
+    const images = imageItems();
+    activeImageIndex = (activeImageIndex + direction + images.length) % images.length;
+    renderImageModal();
+  }
+
+  function closeImageModal(){
+    imageModal.classList.remove("is-open");
+    imageModal.setAttribute("aria-hidden","true");
+    document.body.classList.remove("image-modal-open");
+    imageModalPhoto.removeAttribute("src");
+    if(lastFocusedElement && typeof lastFocusedElement.focus === "function"){
+      lastFocusedElement.focus();
+    }
+  }
+
+  function openVideo(src, trigger){
+    lastFocusedElement = trigger || document.activeElement;
+    videoModalPlayer.src = src;
+    videoModal.classList.add("is-open");
+    videoModal.setAttribute("aria-hidden","false");
+    document.body.classList.add("video-modal-open");
+    videoModalClose.focus();
+
+    videoModalPlayer.currentTime = 0;
+    const p = videoModalPlayer.play();
+    if(p && typeof p.catch === "function") p.catch(()=>{});
+  }
+
+  function closeVideo(){
+    videoModalPlayer.pause();
+    videoModalPlayer.currentTime = 0;
+    videoModalPlayer.removeAttribute("src");
+    videoModalPlayer.load();
+
+    videoModal.classList.remove("is-open");
+    videoModal.setAttribute("aria-hidden","true");
+    document.body.classList.remove("video-modal-open");
+
+    if(lastFocusedElement && typeof lastFocusedElement.focus === "function"){
+      lastFocusedElement.focus();
+    }
+  }
+
+  imageModalClose.addEventListener("click",closeImageModal);
+  imageModalPrev.addEventListener("click",()=>moveImageModal(-1));
+  imageModalNext.addEventListener("click",()=>moveImageModal(1));
+  imageModal.querySelectorAll("[data-close-image]").forEach(el=>el.addEventListener("click",closeImageModal));
+
+  videoModalClose.addEventListener("click",closeVideo);
+  videoModal.querySelectorAll("[data-close-video]").forEach(el=>el.addEventListener("click",closeVideo));
+
+  document.addEventListener("keydown",event=>{
+    if(imageModal.classList.contains("is-open")){
+      if(event.key === "Escape") closeImageModal();
+      if(event.key === "ArrowLeft") moveImageModal(-1);
+      if(event.key === "ArrowRight") moveImageModal(1);
+      return;
+    }
+    if(event.key === "Escape" && videoModal.classList.contains("is-open")){
+      closeVideo();
+    }
+  });
+
+  prev.addEventListener("click",()=>move(-1));
+  next.addEventListener("click",()=>move(1));
+
+  renderPanels();
+  applyExperienceContent(services[0],0);
+  renderExperienceNav();
+
+  requestAnimationFrame(()=>document.body.classList.add("loaded"));
+})();

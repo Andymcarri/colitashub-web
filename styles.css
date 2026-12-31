@@ -69,7 +69,7 @@ img{display:block;width:100%}
 
 .profile-panel{
   position:relative;
-  flex:1 1 50%;
+  flex:1 1 33.333333%;
   min-width:0;
   height:100%;
   overflow:hidden;
@@ -84,8 +84,8 @@ img{display:block;width:100%}
 }
 
 .panel-first{transform:translateX(-36px)}
-.panel-last{
-  transform:translateX(36px);
+.panel-last{transform:translateX(36px)}
+.panel-middle,.panel-last{
   border-left:1px solid rgba(244,236,217,.14);
 }
 
@@ -126,7 +126,8 @@ body.loaded .profile-panel{
 .panel-copy{
   position:absolute;
   z-index:3;
-  left:clamp(24px,4vw,64px);
+  left:clamp(18px,2.7vw,44px);
+  right:12px;
   bottom:clamp(28px,5vw,70px);
   max-width:430px;
   transition:
@@ -145,7 +146,7 @@ body.loaded .profile-panel{
 
 .panel-copy h2{
   font-family:var(--serif);
-  font-size:clamp(48px,5.2vw,84px);
+  font-size:clamp(36px,4.4vw,76px);
   font-weight:400;
   line-height:.95;
   color:var(--ivory);
@@ -193,15 +194,15 @@ body.loaded .profile-panel{
   }
 }
 
-/* CLICK: expansión para 2 perfiles */
+/* CLICK: expansión para 3 perfiles */
 .split-hero.has-active .profile-panel{
-  flex-basis:35%;
-  flex-grow:.35;
+  flex-basis:25%;
+  flex-grow:.25;
 }
 
 .split-hero.has-active .profile-panel.is-active{
-  flex-basis:65%;
-  flex-grow:.65;
+  flex-basis:50%;
+  flex-grow:.50;
 }
 
 /* La foto no activa solo baja un poco, sin apagarse demasiado */
@@ -255,7 +256,7 @@ body.loaded .profile-panel{
     flex:none;
   }
 
-  .panel-last{
+  .panel-middle,.panel-last{
     border-left:0;
     border-top:1px solid rgba(244,236,217,.12);
   }

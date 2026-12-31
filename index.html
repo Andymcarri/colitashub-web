@@ -40,12 +40,14 @@
   <link rel="preload" as="image" href="https://media.nannaspa.com/catalogo/masajistas/Zoe/zoe-nanna-spa-lenceria-portada-V2.webp" fetchpriority="high">
   <link rel="preload" as="image" href="https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-portada-v3.webp" fetchpriority="high">
 
+  <link rel="preload" as="image" href="https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-portada.webp" fetchpriority="high">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261211-1">
-  <script src="app.js?v=20261211-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261231-1">
+  <script src="app.js?v=20261231-1" defer></script>
 
   <script type="application/ld+json">
   {
@@ -68,6 +70,12 @@
           "position": 2,
           "name": "Camila",
           "url": "https://colitashub.com/Camila/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lia",
+          "url": "https://colitashub.com/lia/"
         }
       ]
       }
@@ -115,7 +123,7 @@
       </div>
     </article>
 
-    <article class="profile-panel panel-last" data-profile="camila" aria-labelledby="profile-camila">
+    <article class="profile-panel panel-middle" data-profile="camila" aria-labelledby="profile-camila">
       <img
         class="panel-image"
         src="https://media.nannaspa.com/catalogo/masajistas/Camila/camila-masajista-colitashub-lima-lenceria-portada-v3.webp"
@@ -138,6 +146,29 @@
         </a>
       </div>
     </article>
-</main>
+    <article class="profile-panel panel-last" data-profile="lia" aria-labelledby="profile-lia">
+      <img
+        class="panel-image"
+        src="https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-portada.webp"
+        alt="Lia, perfil destacado de ColitasHub en Lima"
+        width="1200"
+        height="1600"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      >
+      <div class="panel-overlay" aria-hidden="true"></div>
+
+      <div class="panel-copy">
+        <p class="panel-kicker">PERFIL DESTACADO</p>
+        <h2 id="profile-lia">Lia</h2>
+        <p class="panel-traits">Masajes de bienestar</p>
+        <p class="panel-meta">Lima</p>
+        <a class="panel-link" href="lia/index.html" data-profile-link="lia" aria-label="Ver perfil de Lia">
+          Ver perfil <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+  </main>
 </body>
 </html>

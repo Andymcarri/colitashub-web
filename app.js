@@ -16,6 +16,11 @@
   }
 
 
+  const liaLink = document.querySelector('[data-profile-link="lia"]');
+  if (liaLink && window.location.protocol !== "file:") {
+    liaLink.setAttribute("href", "/lia/");
+  }
+
   requestAnimationFrame(() => {
     document.body.classList.add("loaded");
   });
