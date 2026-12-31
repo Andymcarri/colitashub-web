@@ -10,13 +10,35 @@
   ];
 
   const serviceImages = { premium: "https://media.nannaspa.com/servicios/masaje-prive-nanna-lima.webp", integral: "https://media.nannaspa.com/servicios/masaje-nexo-nanna-lima.webp", relajante: "https://media.nannaspa.com/servicios/masaje-relax-nanna-lima.webp" };
-
+  
   const services = [
-    { kicker: "Relajación corporal", title: "Relajación Premium", image: serviceImages.premium, prices: [["60 min","S/. 260"]], lead: "Masajes relajantes para ti.", detail: "Masaje de bienestar con presión ligera a media, enfocado en liberar tensión y favorecer el descanso." },
-    { kicker: "Relajación corporal", title: "Piedras aromáticas", image: serviceImages.integral, prices: [["50 min","S/. 240"]], lead: "Masajes relajantes con piedras aromáticas.", detail: "Una sesión de bienestar de ritmo pausado para descansar y aliviar la tensión muscular." },
-    { kicker: "Relajación corporal", title: "Relajante", image: serviceImages.relajante, prices: [["50 min","S/. 200"]], lead: "Masaje corporal de ritmo suave y envolvente, con presión ligera a media.", detail: "Pensado para liberar tensión, reducir el estrés y ayudar al cuerpo a desconectarse del ritmo del día. Se trabajan principalmente espalda, hombros, cuello, brazos y piernas. La sesión permite un recorrido completo, pausado y relajante." }
+    {
+      kicker: "Experiencia Kamasutra",
+      title: "Prive",
+      image: serviceImages.premium,
+      prices: [["60 min","S/. 260"]],
+      lead: "Experiencia Kamasutra de carácter privado y exclusivo.",
+      detail: "El servicio Privé es una experiencia más íntima, que comienza con un suave y delicado masaje relajante. Poco a poco, mi cuerpo desnudo se desliza sobre el tuyo, mientras nos dejamos llevar por las caricias y la cercanía. Y para finalizar, nos unimos en una dulce penetración, compartiendo un momento de placer hasta llegar juntos a un final inolvidable."
+    },
+    {
+      kicker: "Interacción corporal",
+      title: "Tantra",
+      image: serviceImages.integral,
+      prices: [["50 min","S/. 240"]],
+      lead: "Experiencia corporal con interacción completa con la masajista.",
+      detail: "Desarrollada de forma cercana, progresiva y guiada. Incluye tocamientos suaves y cuidadosamente conducidos durante la sesión, buscando una experiencia más envolvente y participativa. Pensada para quienes desean una atención más cercana, con mayor interacción y un ritmo pausado durante todo el recorrido."
+    },
+    {
+      kicker: "Relajación corporal",
+      title: "Relajante",
+      image: serviceImages.relajante,
+      prices: [["50 min","S/. 200"]],
+      lead: "Masaje corporal de ritmo suave y envolvente, con presión ligera a media.",
+      detail: "Pensado para liberar tensión, reducir el estrés y ayudar al cuerpo a desconectarse del ritmo del día. Se trabajan principalmente espalda, hombros, cuello, brazos y piernas. La sesión permite un recorrido completo, pausado y relajante."
+    }
   ];
 
+  
   const portfolioMedia = [
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-01.webp" },
     { type: "image", src: "https://media.nannaspa.com/catalogo/masajistas/Lia/lia-masajista-nanna-lima-lenceria-02.webp" },
